@@ -21,6 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="<?= base_url(); ?>assets/fonts/HwpSansMono/HwpSansMono.css" rel="stylesheet">
+    <link href="<?= base_url(); ?>assets/fonts/Roboto/Roboto.css" rel="stylesheet">
     <link href="<?= base_url() ?>assets/fonts/base-font.css" rel="stylesheet">
     <link href="<?= base_url() ?>assets/fontawesome/css/all.css" rel="stylesheet">
     <script src="<?= base_url(); ?>assets/tinymce/js/tinymce/tinymce.min.js"></script>

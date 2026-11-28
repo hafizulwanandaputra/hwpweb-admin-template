@@ -1,520 +1,423 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HWPweb Admin Template Notes</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
-      crossorigin="anonymous"
-    />
-    <link href="assets/css/dashboard/dashboard.css" rel="stylesheet" />
-    <link href="assets/css/main.css" rel="stylesheet" />
-    <link href="assets/css/JawiDubai.css" rel="stylesheet" />
-    <link
-      href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css"
-      rel="stylesheet"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+Arabic:wdth,wght@62.5..100,100..900&family=Noto+Sans+Mono:wdth,wght@62.5..100,100..900&family=Noto+Sans:ital,wdth,wght@0,62.5..100,100..900;1,62.5..100,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link href="assets/fonts/HwpSansMono/HwpSansMono.css" rel="stylesheet" />
-    <link href="assets/fonts/base-font.css" rel="stylesheet" />
-    <link href="assets/fontawesome/css/all.css" rel="stylesheet" />
-    <script src="assets/tinymce/js/tinymce/tinymce.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-    <style>
-      /* Custom Scrollbar Styles */
-      html {
-        scrollbar-width: thin;
-        /* For Firefox */
-        scrollbar-color: var(--bs-secondary-color)
-          var(--bs-border-color-translucent);
-      }
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>HWPweb Admin Template Notes</title>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+		<link href="assets/css/dashboard/dashboard.css" rel="stylesheet" />
+		<link href="assets/css/main.css" rel="stylesheet" />
+		<link href="assets/css/JawiDubai.css" rel="stylesheet" />
+		<link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+		<link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+Arabic:wdth,wght@62.5..100,100..900&family=Noto+Sans+Mono:wdth,wght@62.5..100,100..900&family=Noto+Sans:ital,wdth,wght@0,62.5..100,100..900;1,62.5..100,100..900&display=swap" rel="stylesheet" />
+		<link href="assets/fonts/HwpSansMono/HwpSansMono.css" rel="stylesheet" />
+		<link href="assets/fonts/Roboto/Roboto.css" rel="stylesheet" />
+		<link href="assets/fonts/base-font.css" rel="stylesheet" />
+		<link href="assets/fontawesome/css/all.css" rel="stylesheet" />
+		<script src="assets/tinymce/js/tinymce/tinymce.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+		<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+		<style>
+			/* Custom Scrollbar Styles */
+			html {
+				scrollbar-width: thin;
+				/* For Firefox */
+				scrollbar-color: var(--bs-secondary-color) var(--bs-border-color-translucent);
+			}
 
-      ::-webkit-scrollbar {
-        width: 16px;
-        height: 16px;
-      }
+			::-webkit-scrollbar {
+				width: 16px;
+				height: 16px;
+			}
 
-      ::-webkit-scrollbar-track {
-        background-color: var(--bs-border-color-translucent);
-      }
+			::-webkit-scrollbar-track {
+				background-color: var(--bs-border-color-translucent);
+			}
 
-      ::-webkit-scrollbar-thumb {
-        background-color: var(--bs-secondary-color);
-        border-radius: 10px;
-        border: 4px solid var(--bs-border-color-translucent);
-      }
+			::-webkit-scrollbar-thumb {
+				background-color: var(--bs-secondary-color);
+				border-radius: 10px;
+				border: 4px solid var(--bs-border-color-translucent);
+			}
 
-      ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--bs-secondary-color);
-      }
+			::-webkit-scrollbar-thumb:hover {
+				background-color: var(--bs-secondary-color);
+			}
 
-      ::-webkit-scrollbar-button:single-button {
-        background-color: var(--bs-secondary-color);
-        border: 1px solid var(--bs-border-color-translucent);
-        width: 16px;
-        height: 16px;
-      }
+			::-webkit-scrollbar-button:single-button {
+				background-color: var(--bs-secondary-color);
+				border: 1px solid var(--bs-border-color-translucent);
+				width: 16px;
+				height: 16px;
+			}
 
-      ::-webkit-scrollbar-button:single-button:vertical:decrement {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M4 10l4-4 4 4H4z"/></svg>');
-        background-repeat: no-repeat;
-        background-position: center;
-      }
+			::-webkit-scrollbar-button:single-button:vertical:decrement {
+				background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M4 10l4-4 4 4H4z"/></svg>');
+				background-repeat: no-repeat;
+				background-position: center;
+			}
 
-      ::-webkit-scrollbar-button:single-button:vertical:increment {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M12 6L8 10 4 6h8z"/></svg>');
-        background-repeat: no-repeat;
-        background-position: center;
-      }
+			::-webkit-scrollbar-button:single-button:vertical:increment {
+				background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M12 6L8 10 4 6h8z"/></svg>');
+				background-repeat: no-repeat;
+				background-position: center;
+			}
 
-      ::-webkit-scrollbar-button:single-button:horizontal:decrement {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M10 12l-4-4 4-4v8z"/></svg>');
-        background-repeat: no-repeat;
-        background-position: center;
-      }
+			::-webkit-scrollbar-button:single-button:horizontal:decrement {
+				background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M10 12l-4-4 4-4v8z"/></svg>');
+				background-repeat: no-repeat;
+				background-position: center;
+			}
 
-      ::-webkit-scrollbar-button:single-button:horizontal:increment {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4V4z"/></svg>');
-        background-repeat: no-repeat;
-        background-position: center;
-      }
+			::-webkit-scrollbar-button:single-button:horizontal:increment {
+				background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23ffffff" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4V4z"/></svg>');
+				background-repeat: no-repeat;
+				background-position: center;
+			}
 
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        overflow: auto;
-      }
+			html,
+			body {
+				height: 100%;
+				margin: 0;
+				overflow: auto;
+			}
 
-      .wrapper {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        /* Use viewport height to ensure full height */
-      }
+			.wrapper {
+				display: flex;
+				flex-direction: column;
+				height: 100%;
+				/* Use viewport height to ensure full height */
+			}
 
-      .header {
-        flex-shrink: 0;
-        /* Prevent header from shrinking */
-      }
+			.header {
+				flex-shrink: 0;
+				/* Prevent header from shrinking */
+			}
 
-      .main-content-wrapper {
-        display: flex;
-        flex: 1;
-        /* Allows this container to grow and fill the remaining space */
-        overflow: hidden;
-        /* Prevents overflow from affecting the container's size */
-        padding-left: calc(var(--bs-gutter-x) * 0.5);
-        padding-right: calc(var(--bs-gutter-x) * 0.5);
-      }
+			.main-content-wrapper {
+				display: flex;
+				flex: 1;
+				/* Allows this container to grow and fill the remaining space */
+				overflow: hidden;
+				/* Prevents overflow from affecting the container's size */
+				padding-left: calc(var(--bs-gutter-x) * 0.5);
+				padding-right: calc(var(--bs-gutter-x) * 0.5);
+			}
 
-      .toast-container {
-        padding-top: 4rem !important;
-        right: 0 !important;
-      }
+			.toast-container {
+				padding-top: 4rem !important;
+				right: 0 !important;
+			}
 
-      .sidebar {
-        box-shadow: inset 0px 0 0 rgba(0, 0, 0, 0);
-        border-right: 1px solid var(--bs-border-color);
-        height: 100%;
-        overflow: auto;
-      }
+			.sidebar {
+				box-shadow: inset 0px 0 0 rgba(0, 0, 0, 0);
+				border-right: 1px solid var(--bs-border-color);
+				height: 100%;
+				overflow: auto;
+			}
 
-      .main-content {
-        flex: 1;
-        /* Allows the content area to grow and fill remaining space */
-        overflow: auto;
-        /* Enables scrolling in the content area */
-      }
+			.main-content {
+				flex: 1;
+				/* Allows the content area to grow and fill remaining space */
+				overflow: auto;
+				/* Enables scrolling in the content area */
+			}
 
-      .profilephotosidebar {
-        background-color: var(--bs-body-bg);
-        width: 32px;
-        aspect-ratio: 1/1;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        position: relative;
-        outline: 1px solid var(--bs-body-bg);
-        box-shadow: 0 0 0 2px var(--bs-secondary);
-      }
+			.profilephotosidebar {
+				background-color: var(--bs-body-bg);
+				width: 32px;
+				aspect-ratio: 1/1;
+				background-position: center;
+				background-repeat: no-repeat;
+				background-size: cover;
+				position: relative;
+				outline: 1px solid var(--bs-body-bg);
+				box-shadow: 0 0 0 2px var(--bs-secondary);
+			}
 
-      .profilephotosidebar svg {
-        fill: var(--bs-body-color);
-        /* Bootstrap white color */
-      }
+			.profilephotosidebar svg {
+				fill: var(--bs-body-color);
+				/* Bootstrap white color */
+			}
 
-      div.dataTables_processing > div:last-child {
-        display: none;
-      }
+			div.dataTables_processing > div:last-child {
+				display: none;
+			}
 
-      div.dataTables_wrapper div.dataTables_processing.card {
-        position: fixed;
-        margin: 0 !important;
-        z-index: 999;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        background-color: rgba(
-          var(--bs-body-bg-rgb),
-          var(--bs-bg-opacity)
-        ) !important;
-        --bs-bg-opacity: 0.6667;
-        backdrop-filter: blur(20px);
-        border: 1px solid var(--bs-border-color-translucent);
-        box-shadow: var(--bs-box-shadow) !important;
-        border-radius: var(--bs-border-radius-lg) !important;
-      }
+			div.dataTables_wrapper div.dataTables_processing.card {
+				position: fixed;
+				margin: 0 !important;
+				z-index: 999;
+				top: 50% !important;
+				left: 50% !important;
+				transform: translate(-50%, -50%) !important;
+				background-color: rgba(var(--bs-body-bg-rgb), var(--bs-bg-opacity)) !important;
+				--bs-bg-opacity: 0.6667;
+				backdrop-filter: blur(20px);
+				border: 1px solid var(--bs-border-color-translucent);
+				box-shadow: var(--bs-box-shadow) !important;
+				border-radius: var(--bs-border-radius-lg) !important;
+			}
 
-      table.dataTable {
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-      }
+			table.dataTable {
+				margin-top: 0 !important;
+				margin-bottom: 0 !important;
+			}
 
-      .modal-body div.dataTables_wrapper div.dataTables_processing.card {
-        background-color: rgba(
-          var(--bs-body-bg-rgb),
-          var(--bs-bg-opacity)
-        ) !important;
-        --bs-bg-opacity: 1;
-        backdrop-filter: none;
-      }
+			.modal-body div.dataTables_wrapper div.dataTables_processing.card {
+				background-color: rgba(var(--bs-body-bg-rgb), var(--bs-bg-opacity)) !important;
+				--bs-bg-opacity: 1;
+				backdrop-filter: none;
+			}
 
-      .two-column-list {
-        columns: 2;
-        /* Creates two columns */
-        -webkit-columns: 2;
-        /* For Safari and older browsers */
-        -moz-columns: 2;
-        /* For Firefox */
-      }
+			.two-column-list {
+				columns: 2;
+				/* Creates two columns */
+				-webkit-columns: 2;
+				/* For Safari and older browsers */
+				-moz-columns: 2;
+				/* For Firefox */
+			}
 
-      .two-column-list li {
-        break-inside: avoid-column;
-        /* Prevents items from breaking between columns */
-        word-break: break-all;
-      }
+			.two-column-list li {
+				break-inside: avoid-column;
+				/* Prevents items from breaking between columns */
+				word-break: break-all;
+			}
 
-      .card {
-        --bs-card-border-color: var(--bs-border-color);
-      }
+			.card {
+				--bs-card-border-color: var(--bs-border-color);
+			}
 
-      @media (prefers-reduced-transparency) {
-        div.dataTables_wrapper div.dataTables_processing.card {
-          --bs-bg-opacity: 1;
-          backdrop-filter: none;
-        }
-      }
+			@media (prefers-reduced-transparency) {
+				div.dataTables_wrapper div.dataTables_processing.card {
+					--bs-bg-opacity: 1;
+					backdrop-filter: none;
+				}
+			}
 
-      .no-fluid-content {
-        --bs-gutter-x: 0;
-        --bs-gutter-y: 0;
-        width: 100%;
-        padding-right: calc(var(--bs-gutter-x) * 0.5);
-        padding-left: calc(var(--bs-gutter-x) * 0.5);
-        margin-right: auto;
-        margin-left: auto;
-        max-width: 1140px;
-      }
+			.no-fluid-content {
+				--bs-gutter-x: 0;
+				--bs-gutter-y: 0;
+				width: 100%;
+				padding-right: calc(var(--bs-gutter-x) * 0.5);
+				padding-left: calc(var(--bs-gutter-x) * 0.5);
+				margin-right: auto;
+				margin-left: auto;
+				max-width: 1140px;
+			}
 
-      .no-caret::after {
-        display: none;
-      }
+			.no-caret::after {
+				display: none;
+			}
 
-      @media (max-width: 767.98px) {
-        .toast-container {
-          padding-top: 7rem !important;
-          transform: translateX(-50%) !important;
-          left: 50% !important;
-        }
+			@media (max-width: 767.98px) {
+				.toast-container {
+					padding-top: 7rem !important;
+					transform: translateX(-50%) !important;
+					left: 50% !important;
+				}
 
-        .main-content-inside {
-          margin-left: 0;
-        }
+				.main-content-inside {
+					margin-left: 0;
+				}
 
-        .sidebar {
-          top: 48px;
-          backdrop-filter: blur(20px);
-          --bs-bg-opacity: 0.6667;
-          border-right: 0px solid var(--bs-border-color);
-          width: 100%;
-        }
+				.sidebar {
+					top: 48px;
+					backdrop-filter: blur(20px);
+					--bs-bg-opacity: 0.6667;
+					border-right: 0px solid var(--bs-border-color);
+					width: 100%;
+				}
 
-        #sidebarMenu2 {
-          height: calc(100vh - 96px);
-          padding-top: 0;
-        }
+				#sidebarMenu2 {
+					height: calc(100vh - 96px);
+					padding-top: 0;
+				}
 
-        #sidebarMenu {
-          max-width: 100%;
-          min-width: 0;
-          opacity: 0;
-          transition:
-            opacity 0.25s ease-out,
-            transform 0.25s ease-out;
-          transform: translateY(-10px);
-        }
+				#sidebarMenu {
+					max-width: 100%;
+					min-width: 0;
+					opacity: 0;
+					transition:
+						opacity 0.25s ease-out,
+						transform 0.25s ease-out;
+					transform: translateY(-10px);
+				}
 
-        #sidebarHeader {
-          max-width: 100%;
-          min-width: 0;
-        }
+				#sidebarHeader {
+					max-width: 100%;
+					min-width: 0;
+				}
 
-        #sidebarMenu.show {
-          opacity: 1;
-          transform: translateY(0);
-        }
+				#sidebarMenu.show {
+					opacity: 1;
+					transform: translateY(0);
+				}
 
-        @media (prefers-reduced-motion: reduce) {
-          #sidebarMenu {
-            transition: none;
-          }
-        }
+				@media (prefers-reduced-motion: reduce) {
+					#sidebarMenu {
+						transition: none;
+					}
+				}
 
-        @media (prefers-reduced-transparency) {
-          .sidebar {
-            --bs-bg-opacity: 1;
-            backdrop-filter: none;
-          }
-        }
-      }
-    </style>
-  </head>
+				@media (prefers-reduced-transparency) {
+					.sidebar {
+						--bs-bg-opacity: 1;
+						backdrop-filter: none;
+					}
+				}
+			}
+		</style>
+	</head>
 
-  <body class="bg-body-tertiary">
-    <div class="wrapper">
-      <!-- CONTENTS -->
-      <div class="main-content-wrapper">
-        <main class="main-content">
-          <main class="main-content-inside px-3">
-            <div class="no-fluid-content">
-              <div class="d-flex justify-content-start align-items-start pt-3">
-                <h1 class="h2 mb-0">HWPweb Admin Template Notes</h1>
-              </div>
-              <hr />
-              <!-- Place Informations Here -->
-              <div class="mb-3">
-                <p>
-                  For more information about Bootstrap 5.3 components,
-                  <a
-                    href="https://getbootstrap.com/docs/5.3/getting-started/introduction/"
-                    target="_blank"
-                    >click here</a
-                  >.
-                </p>
-                <hr />
-                <h2>Gradient Enabled by Default</h2>
-                <p>
-                  Bootstrap 5.3 elements has been modified to use gradients on
-                  some elements but not all. The gradient is applied by default
-                  to the following elements:
-                </p>
-                <ol>
-                  <li class="mb-2">
-                    Basic button
-                    <div>
-                      <button type="button" class="btn btn-primary">
-                        Primary
-                      </button>
-                      <button type="button" class="btn btn-secondary">
-                        Secondary
-                      </button>
-                      <button type="button" class="btn btn-success">
-                        Success
-                      </button>
-                      <button type="button" class="btn btn-danger">
-                        Danger
-                      </button>
-                      <button type="button" class="btn btn-warning">
-                        Warning
-                      </button>
-                      <button type="button" class="btn btn-info">Info</button>
-                      <button type="button" class="btn btn-light">Light</button>
-                      <button type="button" class="btn btn-dark">Dark</button>
-                    </div>
-                  </li>
-                  <li class="mb-2">
-                    Pagination at <code>page-link</code> class
-                    <nav>
-                      <ul class="pagination">
-                        <li class="page-item disabled">
-                          <a class="page-link">Previous</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">1</a>
-                        </li>
-                        <li class="page-item active" aria-current="page">
-                          <a class="page-link" href="#">2</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">2</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">Next</a>
-                        </li>
-                      </ul>
-                    </nav>
-                  </li>
-                  <li class="mb2">
-                    Dropdown items (add
-                    <code>bg-body-tertiary transparent-blur</code> class to
-                    enable blur effect)
-                    <div class="d-flex">
-                      <div class="btn-group">
-                        <button type="button" class="btn btn-body">
-                          Dropdown Button
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-body dropdown-toggle dropdown-toggle-split"
-                          data-bs-toggle="dropdown"
-                          aria-expanded="false"
-                          data-bs-reference="parent"
-                        >
-                          <span class="visually-hidden">Toggle Dropdown</span>
-                        </button>
-                        <ul
-                          class="dropdown-menu bg-body-tertiary transparent-blur"
-                        >
-                          <li><a class="dropdown-item" href="#">Action</a></li>
-                          <li>
-                            <a class="dropdown-item" href="#">Another action</a>
-                          </li>
-                          <li>
-                            <a class="dropdown-item" href="#"
-                              >Something else here</a
-                            >
-                          </li>
-                          <li>
-                            <hr class="dropdown-divider" />
-                          </li>
-                          <li>
-                            <a class="dropdown-item" href="#">Separated link</a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </li>
-                </ol>
-                <h2>New and Changed Components</h2>
-                <p>
-                  These are new components that are not available in Bootstrap
-                  5.3, but are added in this template:
-                </p>
-                <ol>
-                  <li class="mb-2">
-                    Basic button using <code>btn-body</code> and
-                    <code>btn-outline-body</code> class
-                    <div>
-                      <button type="button" class="btn btn-body">Button</button>
-                      <button type="button" class="btn btn-outline-body">
-                        Outline Button
-                      </button>
-                    </div>
-                  </li>
-                  <li class="mb-2">
-                    Green switch checkbox
-                    <div>
-                      <div class="form-check form-switch">
-                        <input
-                          class="form-check-input"
-                          type="checkbox"
-                          role="switch"
-                          id="switchCheckDefault"
-                        />
-                        <label class="form-check-label" for="switchCheckDefault"
-                          >Default switch checkbox input</label
-                        >
-                      </div>
-                      <div class="form-check form-switch">
-                        <input
-                          class="form-check-input"
-                          type="checkbox"
-                          role="switch"
-                          id="switchCheckChecked"
-                          checked
-                        />
-                        <label class="form-check-label" for="switchCheckChecked"
-                          >Checked switch checkbox input</label
-                        >
-                      </div>
-                      <div class="form-check form-switch">
-                        <input
-                          class="form-check-input"
-                          type="checkbox"
-                          role="switch"
-                          id="switchCheckDisabled"
-                          disabled
-                        />
-                        <label
-                          class="form-check-label"
-                          for="switchCheckDisabled"
-                          >Disabled switch checkbox input</label
-                        >
-                      </div>
-                      <div class="form-check form-switch">
-                        <input
-                          class="form-check-input"
-                          type="checkbox"
-                          role="switch"
-                          id="switchCheckCheckedDisabled"
-                          checked
-                          disabled
-                        />
-                        <label
-                          class="form-check-label"
-                          for="switchCheckCheckedDisabled"
-                          >Disabled checked switch checkbox input</label
-                        >
-                      </div>
-                    </div>
-                  </li>
-                  <li class="mb-2">
-                    Pill nav tabs using neutralized background color
-                    <ul class="nav nav-pills">
-                      <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#"
-                          >Active</a
-                        >
-                      </li>
-                      <li class="nav-item">
-                        <a class="nav-link" href="#">Link</a>
-                      </li>
-                      <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true"
-                          >Disabled</a
-                        >
-                      </li>
-                    </ul>
-                  </li>
-                </ol>
-                <h2>New Modal Design</h2>
-                For modal, use this element for header:
-                <div class="rounded bg-body border p-3 text-break">
-                  <pre class="mb-0">
+	<body class="bg-body-tertiary">
+		<div class="wrapper">
+			<!-- CONTENTS -->
+			<div class="main-content-wrapper">
+				<main class="main-content">
+					<main class="main-content-inside px-3">
+						<div class="no-fluid-content">
+							<div class="d-flex justify-content-start align-items-start pt-3">
+								<h1 class="h2 mb-0">HWPweb Admin Template Notes</h1>
+							</div>
+							<hr />
+							<!-- Place Informations Here -->
+							<div class="mb-3">
+								<p>
+									For more information about Bootstrap 5.3 components,
+									<a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank">click here</a>.
+								</p>
+								<hr />
+								<h2>Gradient Enabled by Default</h2>
+								<p>Bootstrap 5.3 elements has been modified to use gradients on some elements but not all. The gradient is applied by default to the following elements:</p>
+								<ol>
+									<li class="mb-2">
+										Basic button
+										<div>
+											<button type="button" class="btn btn-primary">Primary</button>
+											<button type="button" class="btn btn-secondary">Secondary</button>
+											<button type="button" class="btn btn-success">Success</button>
+											<button type="button" class="btn btn-danger">Danger</button>
+											<button type="button" class="btn btn-warning">Warning</button>
+											<button type="button" class="btn btn-info">Info</button>
+											<button type="button" class="btn btn-light">Light</button>
+											<button type="button" class="btn btn-dark">Dark</button>
+										</div>
+									</li>
+									<li class="mb-2">
+										Pagination at <code>page-link</code> class
+										<nav>
+											<ul class="pagination">
+												<li class="page-item disabled">
+													<a class="page-link">Previous</a>
+												</li>
+												<li class="page-item">
+													<a class="page-link" href="#">1</a>
+												</li>
+												<li class="page-item active" aria-current="page">
+													<a class="page-link" href="#">2</a>
+												</li>
+												<li class="page-item">
+													<a class="page-link" href="#">2</a>
+												</li>
+												<li class="page-item">
+													<a class="page-link" href="#">Next</a>
+												</li>
+											</ul>
+										</nav>
+									</li>
+									<li class="mb2">
+										Dropdown items (add
+										<code>bg-body-tertiary transparent-blur</code> class to enable blur effect)
+										<div class="d-flex">
+											<div class="btn-group">
+												<button type="button" class="btn btn-body">Dropdown Button</button>
+												<button type="button" class="btn btn-body dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" data-bs-reference="parent">
+													<span class="visually-hidden">Toggle Dropdown</span>
+												</button>
+												<ul class="dropdown-menu bg-body-tertiary transparent-blur">
+													<li><a class="dropdown-item" href="#">Action</a></li>
+													<li>
+														<a class="dropdown-item" href="#">Another action</a>
+													</li>
+													<li>
+														<a class="dropdown-item" href="#">Something else here</a>
+													</li>
+													<li>
+														<hr class="dropdown-divider" />
+													</li>
+													<li>
+														<a class="dropdown-item" href="#">Separated link</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</li>
+								</ol>
+								<h2>New and Changed Components</h2>
+								<p>These are new components that are not available in Bootstrap 5.3, but are added in this template:</p>
+								<ol>
+									<li class="mb-2">
+										Basic button using <code>btn-body</code> and <code>btn-outline-body</code> class
+										<div>
+											<button type="button" class="btn btn-body">Button</button>
+											<button type="button" class="btn btn-outline-body">Outline Button</button>
+										</div>
+									</li>
+									<li class="mb-2">
+										Green switch checkbox
+										<div>
+											<div class="form-check form-switch">
+												<input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault" />
+												<label class="form-check-label" for="switchCheckDefault">Default switch checkbox input</label>
+											</div>
+											<div class="form-check form-switch">
+												<input class="form-check-input" type="checkbox" role="switch" id="switchCheckChecked" checked />
+												<label class="form-check-label" for="switchCheckChecked">Checked switch checkbox input</label>
+											</div>
+											<div class="form-check form-switch">
+												<input class="form-check-input" type="checkbox" role="switch" id="switchCheckDisabled" disabled />
+												<label class="form-check-label" for="switchCheckDisabled">Disabled switch checkbox input</label>
+											</div>
+											<div class="form-check form-switch">
+												<input class="form-check-input" type="checkbox" role="switch" id="switchCheckCheckedDisabled" checked disabled />
+												<label class="form-check-label" for="switchCheckCheckedDisabled">Disabled checked switch checkbox input</label>
+											</div>
+										</div>
+									</li>
+									<li class="mb-2">
+										Pill nav tabs using neutralized background color
+										<ul class="nav nav-pills">
+											<li class="nav-item">
+												<a class="nav-link active" aria-current="page" href="#">Active</a>
+											</li>
+											<li class="nav-item">
+												<a class="nav-link" href="#">Link</a>
+											</li>
+											<li class="nav-item">
+												<a class="nav-link disabled" aria-disabled="true">Disabled</a>
+											</li>
+										</ul>
+									</li>
+								</ol>
+								<h2>New Modal Design</h2>
+								For modal, use this element for header:
+								<div class="rounded bg-body border p-3 text-break">
+									<pre class="mb-0">
 &lt;div class=&quot;modal-header justify-content-between pt-2 pb-2&quot; style=&quot;border-bottom: 1px solid var(--bs-border-color-translucent);&quot;&gt;
     &lt;h6 class=&quot;pe-2 modal-title fs-6 text-truncate&quot; style=&quot;font-weight: bold;&quot;&gt;Modal Title&lt;/h6&gt;
     &lt;button id=&quot;closeBtn&quot; type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;modal&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;
 &lt;/div&gt;</pre
-                  >
-                </div>
-                and for footer:
-                <div class="rounded bg-body border p-3 text-break">
-                  <pre class="mb-0">
+									>
+								</div>
+								and for footer:
+								<div class="rounded bg-body border p-3 text-break">
+									<pre class="mb-0">
 &lt;div class=&quot;modal-footer justify-content-end pt-2 pb-2&quot; style=&quot;border-top: 1px solid var(--bs-border-color-translucent);&quot;&gt;
     &lt;div class=&quot;mb-1 mt-1 w-100&quot; id=&quot;uploadProgressDiv&quot;&gt;
         &lt;div class=&quot;progress&quot; style=&quot;border-top: 1px solid var(--bs-border-color-translucent); border-bottom: 1px solid var(--bs-border-color-translucent); border-left: 1px solid var(--bs-border-color-translucent); border-right: 1px solid var(--bs-border-color-translucent);&quot;&gt;
@@ -532,11 +435,11 @@
         &lt;/button&gt;
     &lt;/div&gt;
 &lt;/div&gt;</pre
-                  >
-                </div>
-                This is the code for modal sheet
-                <div class="rounded bg-body border p-3 text-break">
-                  <pre class="mb-0">
+									>
+								</div>
+								This is the code for modal sheet
+								<div class="rounded bg-body border p-3 text-break">
+									<pre class="mb-0">
 &lt;div class=&quot;modal modal-sheet p-4 py-md-5 fade&quot; id=&quot;sheetModal&quot; data-bs-backdrop=&quot;static&quot; data-bs-keyboard=&quot;false&quot; tabindex=&quot; -1&quot; aria-labelledby=&quot;sheetModal&quot; aria-hidden=&quot;true&quot; role=&quot;dialog&quot;&gt;
     &lt;div class=&quot;modal-dialog modal-dialog-centered&quot; role=&quot;document&quot;&gt;
         &lt;div class=&quot;modal-content bg-body-tertiary rounded-5 shadow-lg transparent-blur&quot;&gt;
@@ -555,128 +458,99 @@
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;</pre
-                  >
-                </div>
-              </div>
-            </div>
-          </main>
-        </main>
-      </div>
-    </div>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
-      integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js"
-      integrity="sha384-uO3SXW5IuS1ZpFPKugNNWqTZRRglnUJK6UAZ/gxOX80nxEkN9NcGZTftn6RzhGWE"
-      crossorigin="anonymous"
-    ></script>
-    <script src="assets/fontawesome/js/all.js"></script>
-    <script src="assets/js/dashboard/dashboard.js"></script>
-    <script>
-      /*!
-       * Color mode toggler for Bootstrap's docs (https://getbootstrap.com/)
-       * Copyright 2011-2023 The Bootstrap Authors
-       * Licensed under the Creative Commons Attribution 3.0 Unported License.
-       */
+									>
+								</div>
+							</div>
+						</div>
+					</main>
+				</main>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
+		<script src="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.js" integrity="sha384-uO3SXW5IuS1ZpFPKugNNWqTZRRglnUJK6UAZ/gxOX80nxEkN9NcGZTftn6RzhGWE" crossorigin="anonymous"></script>
+		<script src="assets/fontawesome/js/all.js"></script>
+		<script src="assets/js/dashboard/dashboard.js"></script>
+		<script>
+			/*!
+			 * Color mode toggler for Bootstrap's docs (https://getbootstrap.com/)
+			 * Copyright 2011-2023 The Bootstrap Authors
+			 * Licensed under the Creative Commons Attribution 3.0 Unported License.
+			 */
 
-      (() => {
-        "use strict";
+			(() => {
+				"use strict";
 
-        const getStoredTheme = () => localStorage.getItem("theme");
-        const setStoredTheme = (theme) => localStorage.setItem("theme", theme);
+				const getStoredTheme = () => localStorage.getItem("theme");
+				const setStoredTheme = theme => localStorage.setItem("theme", theme);
 
-        const getPreferredTheme = () => {
-          const storedTheme = getStoredTheme();
-          if (storedTheme) {
-            return storedTheme;
-          }
+				const getPreferredTheme = () => {
+					const storedTheme = getStoredTheme();
+					if (storedTheme) {
+						return storedTheme;
+					}
 
-          return window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-        };
+					return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+				};
 
-        const setTheme = (theme) => {
-          if (
-            theme === "auto" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-          ) {
-            document.documentElement.setAttribute("data-bs-theme", "dark");
-          } else {
-            document.documentElement.setAttribute("data-bs-theme", theme);
-          }
-        };
+				const setTheme = theme => {
+					if (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+						document.documentElement.setAttribute("data-bs-theme", "dark");
+					} else {
+						document.documentElement.setAttribute("data-bs-theme", theme);
+					}
+				};
 
-        setTheme(getPreferredTheme());
+				setTheme(getPreferredTheme());
 
-        const showActiveTheme = (theme, focus = false) => {
-          const themeSwitcher = document.querySelector("#bd-theme");
+				const showActiveTheme = (theme, focus = false) => {
+					const themeSwitcher = document.querySelector("#bd-theme");
 
-          if (!themeSwitcher) {
-            return;
-          }
+					if (!themeSwitcher) {
+						return;
+					}
 
-          const themeSwitcherText = document.querySelector("#bd-theme-text");
-          const activeThemeIcon = document.querySelector(
-            ".theme-icon-active use",
-          );
-          const btnToActive = document.querySelector(
-            `[data-bs-theme-value="${theme}"]`,
-          );
-          const svgOfActiveBtn = btnToActive
-            .querySelector("svg use")
-            .getAttribute("href");
+					const themeSwitcherText = document.querySelector("#bd-theme-text");
+					const activeThemeIcon = document.querySelector(".theme-icon-active use");
+					const btnToActive = document.querySelector(`[data-bs-theme-value="${theme}"]`);
+					const svgOfActiveBtn = btnToActive.querySelector("svg use").getAttribute("href");
 
-          document
-            .querySelectorAll("[data-bs-theme-value]")
-            .forEach((element) => {
-              element.classList.remove("active");
-              element.setAttribute("aria-pressed", "false");
-            });
+					document.querySelectorAll("[data-bs-theme-value]").forEach(element => {
+						element.classList.remove("active");
+						element.setAttribute("aria-pressed", "false");
+					});
 
-          btnToActive.classList.add("active");
-          btnToActive.setAttribute("aria-pressed", "true");
-          activeThemeIcon.setAttribute("href", svgOfActiveBtn);
-          const themeSwitcherLabel = `${themeSwitcherText.textContent} (${btnToActive.dataset.bsThemeValue})`;
-          themeSwitcher.setAttribute("aria-label", themeSwitcherLabel);
+					btnToActive.classList.add("active");
+					btnToActive.setAttribute("aria-pressed", "true");
+					activeThemeIcon.setAttribute("href", svgOfActiveBtn);
+					const themeSwitcherLabel = `${themeSwitcherText.textContent} (${btnToActive.dataset.bsThemeValue})`;
+					themeSwitcher.setAttribute("aria-label", themeSwitcherLabel);
 
-          if (focus) {
-            themeSwitcher.focus();
-          }
-        };
+					if (focus) {
+						themeSwitcher.focus();
+					}
+				};
 
-        window
-          .matchMedia("(prefers-color-scheme: dark)")
-          .addEventListener("change", () => {
-            const storedTheme = getStoredTheme();
-            if (storedTheme !== "light" && storedTheme !== "dark") {
-              setTheme(getPreferredTheme());
-            }
-          });
+				window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+					const storedTheme = getStoredTheme();
+					if (storedTheme !== "light" && storedTheme !== "dark") {
+						setTheme(getPreferredTheme());
+					}
+				});
 
-        window.addEventListener("DOMContentLoaded", () => {
-          showActiveTheme(getPreferredTheme());
+				window.addEventListener("DOMContentLoaded", () => {
+					showActiveTheme(getPreferredTheme());
 
-          document
-            .querySelectorAll("[data-bs-theme-value]")
-            .forEach((toggle) => {
-              toggle.addEventListener("click", () => {
-                const theme = toggle.getAttribute("data-bs-theme-value");
-                setStoredTheme(theme);
-                setTheme(theme);
-                showActiveTheme(theme, true);
-              });
-            });
-        });
-      })();
-    </script>
-  </body>
+					document.querySelectorAll("[data-bs-theme-value]").forEach(toggle => {
+						toggle.addEventListener("click", () => {
+							const theme = toggle.getAttribute("data-bs-theme-value");
+							setStoredTheme(theme);
+							setTheme(theme);
+							showActiveTheme(theme, true);
+						});
+					});
+				});
+			})();
+		</script>
+	</body>
 </html>
